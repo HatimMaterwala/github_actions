@@ -1,0 +1,14 @@
+name: say-hello
+run-name: ${{github.actor}} is saying hello
+on: [push, pull_request]
+
+jobs:
+    say-hello-on-push:
+        runs-on: ubuntu-latest
+        steps: 
+            - run: echo "Hello from ${{github.actor}}" 
+            - shell: bash
+              env: 
+                SUPER_SECRET: ${{secrets.internship}}
+              run: |
+                echo "Intership: $SUPER_SECRET"
